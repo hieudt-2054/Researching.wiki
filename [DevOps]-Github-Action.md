@@ -70,3 +70,18 @@ Và đây là kết quả khi mình tạo pull request:
 Nhìn xanh lè thế kia là biết pull hịn hò rồi =)) Merge thôi
 Các tài liệu liên quan tới action có thể truy cập vào đây
 https://help.github.com/en/actions/
+
+## Đối với CD
+- Đối với việc deploy ở đây mình sử dụng deployer, hiện tại trên github cũng có action này rồi đó là `musps/action-deployer-php` https://github.com/musps/action-deployer-php
+- Đầu tiên ta tạo 1 file deploy.yml nội dung như sau
+![image](https://user-images.githubusercontent.com/55786352/72600629-9ba50a80-3946-11ea-87a3-ccc87856bbd4.png)
+
+- Workflow này sẽ được chạy khi có sự kiện push ở branch `develop` ta chú ý khi sử dụng action `musps/action-deployer-php` sẽ có 1 tham số `args` là câu lệnh để chạy deploy
+- Tham số thứ là env `SSH_PRIVATE_KEY` ta sẽ nhét private vào phần secret của repository 
+
+![image](https://user-images.githubusercontent.com/55786352/72601347-cb084700-3947-11ea-9af6-f5be067c2bce.png)
+
+Và cuối cùng để cho github action chạy thôi :D 
+![image](https://user-images.githubusercontent.com/55786352/72601425-f8ed8b80-3947-11ea-95ca-9eaff50f5df7.png)
+
+
