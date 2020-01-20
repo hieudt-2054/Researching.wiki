@@ -310,4 +310,21 @@ jobs:
 
 ![image](https://user-images.githubusercontent.com/55786352/72702195-638b0b00-3b84-11ea-986b-459f778dff09.png)
 
+## NOTE : Đưa 1 action lên Github Marketplace
+- Thực ra khi tạo xong 1 action theo hướng dẫn [ở đây](https://help.github.com/en/actions/automating-your-workflow-with-github-actions/creating-a-docker-container-action) là mình đã có thể đưa action đó vào sử dụng theo dạng
+```yml
+uses: {author}/{repo_name}@{branch}
+# uses: hieudt/sun-phpcs@master
+```
+Tuy nhiên chúng ta nên release lên Github Marketplace để mọi người dễ tìm kiếm, và bản thân mình cũng hay lên trên này để tìm kiếm các actions ngon lành để sử dụng vào dự án của mình.
+Các bước đưa lên Github marketplace ( sau khi đã xong hết phần logic code rồi )
+- B1. Ta vào repo của action, chọn `Releases`
+![image](https://user-images.githubusercontent.com/55786352/72703954-c92dc600-3b89-11ea-8776-afff7f15ba2d.png)
+- B2. Tạo ra 1 bản Realease bằng cách bấm vào `Draft a new release`
+- B3. Nhập Version, chọn branch cần release, title và description của release
+![image](https://user-images.githubusercontent.com/55786352/72704023-fed2af00-3b89-11ea-8f1d-9428989164aa.png)
+- B4. Tại phần Release Action , nếu muốn đưa lên Github Marketplace hãy tích vào `Marketplace Developer Agreement` và Đồng ý với điều khoản đưa ra nhé
+![image](https://user-images.githubusercontent.com/55786352/72704061-2fb2e400-3b8a-11ea-883e-34c8f23904e8.png)
+Sau khi submit xong, action của bạn đã lên Marketplace một cách nhanh chóng, chia sẻ cho mọi người thôi :D
+![image](https://user-images.githubusercontent.com/55786352/72704116-5cff9200-3b8a-11ea-99e6-736eef2099c6.png)
 
