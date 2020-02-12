@@ -131,3 +131,13 @@ class Example
 ![image](https://user-images.githubusercontent.com/55786352/74319908-4bd52a00-4db2-11ea-87c7-7cfc6d6ccc36.png)
 - Chúng ta có thể xem cấu hình này ở `php.ini` > `opcache.preload` . Lệnh này chỉ định 1 tập lệnh PHP sẽ được biên dịch và thực thi khi khởi động máy chủ
 - Tuy nhiên việc này có một nhược điểm đó là nó sẽ được lưu vào opcache mãi mãi , khi có sự thay đổi các tệp nguồn chúng ta cần khởi động lại máy chủ.
+
+### Deprecate left-associative ternary operator
+
+```php
+// cách viết này sẽ không được khuyến khích sử dụng nữa và sẽ báo lỗi ở PHP 8
+1 ? 2 : 3 ? 4 : 5;   
+
+// thế này thì OK
+(1 ? 2 : 3) ? 4 : 5;
+```
