@@ -85,3 +85,44 @@ docker ps
 - Ở trên tôi có các step 1,2,3,4 đã được build từ trước, tôi thêm một step 5 vào lúc build các bạn có thể thấy nó đã cache lại các step trước, Khi tôi thêm step 5 vào giữa 3 vs 4 thì lại có kết quả như này 
 ![image](https://user-images.githubusercontent.com/55786352/75427098-76111500-5978-11ea-8cb8-d3438f6c4dd3.png)
 - Step 3 và các step 1 2 nó phát hiện không có sự thay đổi nên vẫn dùng cache bình thường, còn với step 4 (cũ) thì step trước đó đã không còn là step 3 nữa mà là step 5, chính vì thế tôi chỉ thêm 1 step 5 vào giữa thôi thì vô tình nó đã phải chạy lại step 4 (cũ)
+
+## Different ENTRYPOINT CMD and RUN
+- Đầu tiên nhé mình mô tả sơ qua đây đều là câu lệnh thực hiện command nào đó , đối với những người mới tiếp xúc docker chưa hiểu rõ kiến trúc của nó thì rất bị nhầm lẫn, kiểu như tại sao tôi lại phải chạy command kia bằng cú pháp CMD sao không chạy bằng RUN
+- Ok mình nói ngắn gọn sơ qua : 
+ - Đầu tiên là RUN : Như  chúng ta được biết các câu lệnh trong Dockerfile đều sẽ để build ra 1 IMAGE, còn IMAGE khác Container thì IMAGE nó chỉ là 1 cái kho lưu trữ chứ nó chưa chạy, còn khi ta chạy 1 Image thì lúc đó nó gọi là Container, giống như CLASS và OBJECT. OBJECT (Container ) là 1 instance của CLASS ( Image ), Thì cái RUN nó sẽ chạy command trong lúc build Image, thường RUN sẽ được cài đặt khi mình cài các thư viện cơ sở của hệ thống.
+- Còn CMD là sẽ chạy khi mà chúng ta run cái image đó, có nghĩa là khi image được running thành container thì nó sẽ chạy CMD. Giống như kiểu ta cài Nginx , mỗi một lần sử dụng thì ta chỉ cần `service nginx start` để bật service lên thôi đúng không, điều đó có nghĩa nginx là 1 service cơ sở, nó sẽ cần được cài đặt trong lúc build Image, và mỗi lần chúng ta run image thì chúng ta không cần cài lại nữa, chỉ cần start service nginx thôi
+- Tiếp theo là sự khác biệt về CMD và ENTRYPOINT nhé cả 2 cũng đều thực hiện các command đúng không, như bình thường chúng ta chỉ sử dụng nó để chạy 1 LOẠT CÁC COMMAND ở trong 1 file .sh chả hạn, nhưng liệu đã bao giờ chúng ta tự hỏi chúng khác nhau như thế nào chưa ?
+- Tôi có 1 file Dockerfile như sau 
+```sh
+FROM ubuntu:16.04
+
+MAINTAINER HieuDT<duong.trung.hieu@sun-asterisk.com>
+
+RUN apt-get update
+RUN echo "HelloWolrd"
+RUN apt-get install -y nginx
+
+
+WORKDIR /src
+
+COPY start.sh ./
+
+RUN chmod a+x ./*
+
+CMD echo "Hello world"
+
+EXPOSE 80
+```
+- Và khi tôi chạy image với dockerfile trên với lệnh 
+```sh
+docker run -it ubuntu-nginx:3
+#Kết quả là màn hình hiện ra : 
+Hello world
+```
+- Còn khi tôi chạy image với lệnh
+```sh
+docker run -it ubuntu-nginx:3 bash
+# kết quả là màn hình hiện ra : 
+root@6b168013e114:/src# 
+```
+- Nà ní ?? Điều đó có nghĩa là các params trên dòng lệnh đã ghi đè lên các params của CMD và lệnh `echo` đã bị bỏ qua. Và chúng ta thử ví dụ trên với ENTRYPOINT nhé, ta sẽ có kết quả là ngay cả khi có params trên dòng lệnh, ENTRYPOINT vẫn luôn chạy đúng params của nó mà ta đã cài đặt 
